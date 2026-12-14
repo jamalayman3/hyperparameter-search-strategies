@@ -1,0 +1,37 @@
+{
+  "raw_rows": 1030,
+  "exact_duplicates_dropped": 25,
+  "clean_rows": 1005,
+  "distinct_mixes": 428,
+  "split_strategy": "group",
+  "train_rows": 809,
+  "test_rows": 196,
+  "train_mixes": 342,
+  "test_mixes": 86,
+  "train_strength_mean_sd": [
+    36.0,
+    16.47
+  ],
+  "test_strength_mean_sd": [
+    32.16,
+    15.05
+  ],
+  "cv_folds": 5,
+  "cv_val_fold_sizes_seed0": [
+    149,
+    177,
+    138,
+    179,
+    166
+  ],
+  "features": [
+    "cement",
+    "slag",
+    "fly_ash",
+    "water",
+    "superplasticizer",
+    "coarse_agg",
+    "fine_agg",
+    "log_age"
+  ]
+}

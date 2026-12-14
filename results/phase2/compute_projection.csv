@@ -1,0 +1,4 @@
+model,points_sampled,eval_time_mean_s,eval_time_p95_s,eval_time_max_s,capped_eval_share,budget,total_evaluations,serial_hours,hours_on_12_workers
+rf,30,1.8172,3.9927,5.195,0.0,144,14400,7.2687,0.6057
+xgb,30,2.5526,7.0031,8.9953,0.0,180,18000,12.763,1.0636
+svm,30,2.3235,15.2226,36.284,0.1,108,10800,6.9705,0.5809

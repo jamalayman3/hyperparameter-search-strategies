@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ciohpo"
+version = "0.1.0"
+description = "Metaheuristic vs grid/random hyperparameter search on the UCI Concrete Compressive Strength dataset (CT099/CT510-3-M CIO assignment)"
+requires-python = ">=3.12"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

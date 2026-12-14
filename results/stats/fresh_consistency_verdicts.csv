@@ -1,0 +1,11 @@
+a,b,rf,xgb,svm,agreement
+de,pso,n.s.,,n.s.,agree where tested
+ga,de,n.s.,,n.s.,agree where tested
+ga,pso,n.s.,,n.s.,agree where tested
+grid,de,de < grid,,n.s.,partial
+grid,ga,ga < grid,,n.s.,partial
+grid,pso,pso < grid,,n.s.,partial
+grid,random,random < grid,,grid < random,disagree
+random,de,de < random,,n.s.,partial
+random,ga,n.s.,,n.s.,agree where tested
+random,pso,n.s.,,n.s.,agree where tested

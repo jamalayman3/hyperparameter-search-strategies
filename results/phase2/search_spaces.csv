@@ -1,0 +1,13 @@
+model,hyperparameter,type,range,scale,grid_levels,grid_values
+rf,n_estimators,integer,50 - 500,linear,4,"106, 219, 331, 444"
+rf,max_depth,integer,2 - 20,linear,4,"4, 9, 13, 18"
+rf,min_samples_split,integer,2 - 20,linear,3,"5, 11, 17"
+rf,max_features,integer,1 - 8,linear,3,"2, 5, 7"
+xgb,n_estimators,integer,50 - 1000,linear,3,"208, 525, 842"
+xgb,max_depth,integer,2 - 10,linear,3,"3, 6, 9"
+xgb,learning_rate,continuous,0.005 - 0.3,log,5,"0.00753, 0.0171, 0.0387, 0.0878, 0.199"
+xgb,subsample,continuous,0.5 - 1,linear,2,"0.625, 0.875"
+xgb,colsample_bytree,continuous,0.5 - 1,linear,2,"0.625, 0.875"
+svm,C,continuous,0.01 - 1000,log,9,"0.019, 0.0681, 0.245, 0.88, 3.16, 11.4, 40.8, 147, 527"
+svm,gamma,continuous,0.0001 - 1,log,6,"0.000215, 0.001, 0.00464, 0.0215, 0.1, 0.464"
+svm,kernel,categorical,rbf / poly,-,2,"rbf, poly"

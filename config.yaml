@@ -1,0 +1,76 @@
+# Every experimental setting. Paths are relative to this folder.
+
+dataset:
+  url: https://archive.ics.uci.edu/static/public/165/concrete+compressive+strength.zip
+  sha256: dad85d14de8aee4e07479daa774e6b569a313715b71a3b92c95a07cf91c2c9a7
+  raw_dir: data/raw
+  processed_dir: data/processed
+  drop_exact_duplicates: true   # 25 identical rows in the UCI file
+  log_age: true                 # age is right-skewed; the log helps SVR
+
+split:
+  strategy: group     # all rows of a mix stay on one side of every split (no leakage); or: random
+  test_size: 0.2      # share of mixes held out as the test set
+  test_seed: 0        # the test set never changes
+
+cv:
+  n_splits: 5         # fitness = mean RMSE over the folds; the run seed sets the folds
+
+metric: rmse          # MPa, lower is better
+
+models:               # fixed SVR settings (not tuned)
+  svm:
+    epsilon: 0.1       # in units of target SD (the target is standardised)
+    degree: 3
+    coef0: 1.0         # poly offset: 5.6-5.8 MPa vs 7.7-9.2 MPa with 0
+    max_iter: 1000000  # solver cap against runaway poly fits
+
+# Every method searches the unit cube [0, 1]^d. Integers and categories use equal-width bins;
+# floats are linear, or log scale when log: true.
+search_spaces:
+  rf:
+    n_estimators:      {type: int,   low: 50,     high: 500}
+    max_depth:         {type: int,   low: 2,      high: 20}
+    min_samples_split: {type: int,   low: 2,      high: 20}
+    max_features:      {type: int,   low: 1,      high: 8}
+  xgb:
+    n_estimators:      {type: int,   low: 50,     high: 1000}
+    max_depth:         {type: int,   low: 2,      high: 10}
+    learning_rate:     {type: float, low: 0.005,  high: 0.3,   log: true}
+    subsample:         {type: float, low: 0.5,    high: 1.0}
+    colsample_bytree:  {type: float, low: 0.5,    high: 1.0}
+  svm:
+    C:                 {type: float, low: 0.01,   high: 1000,  log: true}
+    gamma:             {type: float, low: 0.0001, high: 1,     log: true}
+    kernel:            {type: cat,   choices: [rbf, poly]}     # sigmoid excluded: numerically unstable
+
+# Budget = population (3 x dims) x 12 generations = 36 x dims evaluations.
+# The grid has exactly that many points (levels below); random search draws the same number.
+budgets:
+  rf:
+    evaluations: 144
+    population: 12
+    generations: 12
+    grid: {n_estimators: 4, max_depth: 4, min_samples_split: 3, max_features: 3}
+  xgb:
+    evaluations: 180
+    population: 15
+    generations: 12
+    grid: {n_estimators: 3, max_depth: 3, learning_rate: 5, subsample: 2, colsample_bytree: 2}
+  svm:
+    evaluations: 108
+    population: 9
+    generations: 12
+    grid: {C: 9, gamma: 6, kernel: 2}
+
+seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+
+# A+ extension (brief section 7): minimise (CV RMSE, model size), with the GA's budget per model.
+multi_objective:
+  methods: [nsga2, nsga2_log]   # NSGA-II, and NSGA-II with log-scaled crowding (section 7.6)
+  baseline_arm: random          # random search ignores the objective, so its runs are the third arm
+  hv:
+    size_scale: log10
+    reference_margin: 0.1       # reference point = normalised nadir + 0.1
+    sensitivity_margins: [0.01, 0.5]
+  knee_tolerance_mpa: 0.1       # within 0.1 MPa CV RMSE counts as equally accurate

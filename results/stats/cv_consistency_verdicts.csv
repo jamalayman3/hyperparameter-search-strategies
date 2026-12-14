@@ -1,0 +1,11 @@
+a,b,rf,xgb,svm,agreement
+de,pso,n.s.,n.s.,n.s.,all three agree
+ga,de,de < ga,n.s.,n.s.,partial
+ga,pso,pso < ga,n.s.,n.s.,partial
+grid,de,de < grid,de < grid,n.s.,partial
+grid,ga,ga < grid,ga < grid,n.s.,partial
+grid,pso,pso < grid,pso < grid,n.s.,partial
+grid,random,random < grid,n.s.,grid < random,disagree
+random,de,de < random,de < random,n.s.,partial
+random,ga,ga < random,ga < random,n.s.,partial
+random,pso,pso < random,pso < random,n.s.,partial

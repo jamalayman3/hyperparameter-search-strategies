@@ -1,0 +1,4 @@
+model,dimensions,types,budget,population,generations,grid
+rf,4,integer,144,12,12,4 x 4 x 3 x 3
+xgb,5,"continuous, integer",180,15,12,3 x 3 x 5 x 2 x 2
+svm,3,"categorical, continuous",108,9,12,9 x 6 x 2
